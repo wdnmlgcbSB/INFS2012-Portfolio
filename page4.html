@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Member Registration Portal</title>
+</head>
+<body>
+  <header>
+    <h1>Community Member Registration Portal</h1>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="page1.html">Home (Page 1)</a></li>
+        <li><a href="page2.html">About Me (Page 2)</a></li>
+        <li><a href="page3.html">Markup Guide (Page 3)</a></li>
+        <li><a href="page4.html" aria-current="page">Register (Page 4)</a></li>
+      </ul>
+    </nav>
+  </header>
+  <hr>
+  <main id="main-content">
+    <h2>Create Your Account</h2>
+    <p>Fields marked with an asterisk (*) are required. This is a practice form; no account will be created.</p>
+    <form id="registration-form" action="page4.html" method="post" aria-describedby="privacy-note">
+      <fieldset>
+        <legend>Section 1: Personal Profile Information</legend>
+        <p>
+          <label for="full-name">Full Legal Name *</label>
+          <input type="text" id="full-name" name="full_name" autocomplete="name" placeholder="e.g., Jane Smith" required aria-describedby="name-help">
+          <small id="name-help">Enter your first and last name as you would like them to appear on certificates.</small>
+        </p>
+        <p>
+          <label for="email">Primary Email Address *</label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="jane.smith@example.com" required aria-describedby="email-help">
+          <small id="email-help">Use a valid email format, such as name@example.com.</small>
+        </p>
+        <p>
+          <label for="phone">Phone Number (Format: 0412-345-678)</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" pattern="[0-9]{4}-[0-9]{3}-[0-9]{3}" placeholder="0412-345-678" title="Use four digits, a hyphen, three digits, a hyphen, and three digits." aria-describedby="phone-help">
+          <small id="phone-help">Optional. Enter 10 digits separated as 0412-345-678.</small>
+        </p>
+        <p>
+          <label for="dob">Date of Birth</label>
+          <input type="date" id="dob" name="dob" autocomplete="bday" aria-describedby="dob-help">
+          <small id="dob-help">Optional. Select your date of birth.</small>
+        </p>
+        <p>
+          <label for="gender">Gender Identity</label>
+          <select id="gender" name="gender" aria-describedby="gender-help">
+            <option value="unspecified">Prefer not to say</option>
+            <option value="woman">Woman</option>
+            <option value="man">Man</option>
+            <option value="nonbinary">Non-binary</option>
+            <option value="self-described">Another identity</option>
+          </select>
+          <small id="gender-help">Choose the option that best describes you, or leave it as Prefer not to say.</small>
+        </p>
+      </fieldset>
+      <fieldset>
+        <legend>Section 2: Account Security &amp; Plan Selection</legend>
+        <p>
+          <label for="username">Preferred Username *</label>
+          <input type="text" id="username" name="username" autocomplete="username" placeholder="janesmith_dev" required aria-describedby="username-help">
+          <small id="username-help">Choose a username for your practice account.</small>
+        </p>
+        <p>
+          <label for="password">Account Password (Min 8 chars) *</label>
+          <input type="password" id="password" name="password" autocomplete="new-password" minlength="8" required aria-describedby="password-help">
+          <small id="password-help">Use at least eight characters. Use a made-up password for this demonstration.</small>
+        </p>
+        <div role="group" aria-labelledby="tier-label">
+          <p id="tier-label">Select Membership Tier *</p>
+          <p><label><input type="radio" name="membership" value="free" checked required> Free: Community forums and guides.</label></p>
+          <p><label><input type="radio" name="membership" value="pro"> Pro: Workshop recordings and code reviews.</label></p>
+          <p><label><input type="radio" name="membership" value="enterprise"> Enterprise: Mentorship and team support.</label></p>
+        </div>
+        <p>
+          <label for="experience">Coding Experience (years)</label>
+          <input type="range" id="experience" name="experience" min="0" max="20" step="1" value="0" aria-describedby="experience-help">
+          <output id="experience-value" for="experience">0</output> years
+          <small id="experience-help">Choose from 0 years (beginner) to 20 years of coding experience.</small>
+        </p>
+      </fieldset>
+      <fieldset>
+        <legend>Section 3: Communication Preferences &amp; Legal Terms</legend>
+        <p>
+          <label for="role">Primary Occupation / Professional Role</label>
+          <select id="role" name="role">
+            <option value="student">Full-Time Student</option>
+            <option value="frontend">Frontend Developer</option>
+            <option value="fullstack">Full-stack Engineer</option>
+            <option value="designer">UI/UX Designer</option>
+            <option value="other">Other Professional</option>
+          </select>
+        </p>
+        <div role="group" aria-labelledby="subscriptions-label">
+          <p id="subscriptions-label">Subscriptions &amp; Email Updates</p>
+          <p><label><input type="checkbox" name="subscriptions" value="newsletter"> Weekly Technical Newsletter (HTML/CSS articles)</label></p>
+          <p><label><input type="checkbox" name="subscriptions" value="webinars"> Upcoming Live Webinar Announcements &amp; Invites</label></p>
+          <p><label><input type="checkbox" name="subscriptions" value="updates"> Product Release Notes &amp; Platform Security Updates</label></p>
+        </div>
+        <p>
+          <label for="bio">Short Bio / Learning Goals</label><br>
+          <textarea id="bio" name="bio" rows="4" cols="30" placeholder="Tell us about your web development goals." aria-describedby="bio-help"></textarea><br>
+          <small id="bio-help">Optional. Describe your interests and what you would like to learn.</small>
+        </p>
+        <p><label><input type="checkbox" id="terms" name="terms" required> I have read and agree to the <a href="#terms-note">Terms of Service</a> and <a href="#privacy-note">Privacy Policy</a> *</label></p>
+      </fieldset>
+      <p>
+        <button type="submit">Submit Account Application</button>
+        <button type="reset">Clear Form Entries</button>
+      </p>
+    </form>
+    <p id="form-status" role="status"></p>
+    <section aria-labelledby="protection-heading">
+      <h2 id="protection-heading">Data Protection &amp; Terms</h2>
+      <p id="privacy-note"><strong>Privacy Policy:</strong> This educational form demonstrates input validation. With JavaScript enabled, submitting it checks your entries locally without sending or storing them on a server. No emails are sent and no subscriptions or accounts are created. Clearing the form restores its starting values.</p>
+      <p id="terms-note"><strong>Terms of Service:</strong> Use fictional information to practise completing the form. Membership selections are examples only and do not create a paid subscription or contract.</p>
+      <noscript><p>JavaScript is disabled. You can inspect the form, but submitting it will attempt to post to this static page; there is no registration service.</p></noscript>
+    </section>
+    <p><a href="page1.html">Return to Home Landing Page (Page 1)</a>. Step 4 of 4.</p>
+  </main>
+  <hr>
+  <footer>
+    <p>&copy; 2026 My Web Project. Page 4 of 4.</p>
+  </footer>
+  </body>
+</html>
