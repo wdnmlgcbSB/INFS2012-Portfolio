@@ -19,3 +19,26 @@ tierInputs.forEach(function (radio) {
   radio.addEventListener("change", updateAnnualCost);
 });
 updateAnnualCost(); 
+
+
+const passwordInput = document.getElementById("password");
+
+const passwordToggleLabel = document.createElement("label");
+const showPasswordCheckbox = document.createElement("input");
+
+showPasswordCheckbox.type = "checkbox";
+showPasswordCheckbox.id = "show-password-checkbox";
+
+passwordToggleLabel.htmlFor = "show-password-checkbox";
+passwordToggleLabel.append(
+  showPasswordCheckbox,
+  document.createTextNode(" Show password")
+);
+
+passwordInput.insertAdjacentElement("afterend", passwordToggleLabel);
+
+showPasswordCheckbox.addEventListener("change", function () {
+  passwordInput.type = showPasswordCheckbox.checked
+    ? "text"
+    : "password";
+});
