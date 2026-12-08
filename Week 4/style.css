@@ -208,3 +208,10 @@ input[placeholder]:not(:placeholder-shown):invalid {
     width: 100%;
   }
 }
+
+
+#char-counter {
+  display: block;
+  font-size: 0.85rem;
+  color: #666666;
+}

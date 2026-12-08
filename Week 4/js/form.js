@@ -42,3 +42,29 @@ showPasswordCheckbox.addEventListener("change", function () {
     ? "text"
     : "password";
 });
+
+
+const commentsInput = document.getElementById("comments");
+const charCounter = document.createElement("output");
+
+charCounter.id = "char-counter";
+charCounter.className = "hint";
+charCounter.setAttribute("for", "comments");
+charCounter.setAttribute("aria-live", "polite");
+
+commentsInput.insertAdjacentElement("afterend", charCounter);
+commentsInput.setAttribute(
+  "aria-describedby",
+  "bio-help char-counter"
+);
+
+function updateCharacterCount() {
+  const count = commentsInput.value.length;
+
+  charCounter.textContent =
+    `${count} ${count === 1 ? "character" : "characters"}`;
+}
+
+commentsInput.addEventListener("input", updateCharacterCount);
+
+updateCharacterCount();
